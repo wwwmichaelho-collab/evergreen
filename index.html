@@ -22,7 +22,7 @@
             margin: 0;
             padding: 0;
             line-height: 1.7;
-            font-size: 20px; /* 長輩友善超大字體 */
+            font-size: 20px;
         }
 
         header {
@@ -143,7 +143,6 @@
             background-color: var(--accent-color) !important;
         }
 
-        /* 浮動提示訊息 */
         #toast {
             visibility: hidden;
             min-width: 260px;
@@ -198,7 +197,6 @@
         不用自己辛苦打字！直接按下方的<strong>「點我複製文字」</strong>按鈕，再到 AI 對話框「長按 ＞ 貼上」就可以囉！（貼上後也可以自己修改【括號】裡的字喔！）
     </div>
 
-    <!-- 第一大類 -->
     <div class="section-title">一、 日常生活小秘書（ChatGPT / Gemini）</div>
 
     <div class="card">
@@ -231,7 +229,6 @@
         <button class="copy-btn" onclick="copyText('p5', this)">📋 點我複製故事提示詞</button>
     </div>
 
-    <!-- 第二大類 -->
     <div class="section-title">二、 人生之歌創作（Canva 寫詞 ＋ Suno 譜曲）</div>
 
     <div class="card">
@@ -257,17 +254,16 @@
     </div>
 
     <div class="card">
-        <h3>🎵 模板 C：含飴弄孫幸福曲（可愛童趣風）</h3>
+        <h3>🎵 模板 C：家庭聚會歡樂頌（熱鬧節慶風）</h3>
         <div class="sub-label">步驟 1：貼到 Canva 魔法寫作（生成歌詞）</div>
-        <div class="prompt-box" id="songC_lyric">請寫一首輕快可愛的歌，送給我最心愛的金孫。歌詞要寫：阿公阿嬤最喜歡看你笑、陪你去公園溜滑梯、希望你平安快樂長大。語氣要充滿寵愛與活力，字數約 120 字。</div>
+        <div class="prompt-box" id="songC_lyric">請寫一首適合全家人聚餐、過節時播放的歡樂歌曲。內容要包含：全家人團圓吃大餐、大家舉杯祝福健康快樂、笑聲充滿整個屋子。節奏要輕快有活力，字數約 150 字以內。</div>
         <button class="copy-btn" onclick="copyText('songC_lyric', this)">📋 1. 點我複製「寫歌詞」指令</button>
 
         <div class="sub-label" style="margin-top: 20px;">步驟 2：貼到 Suno 的 Style 欄位（設定曲風）</div>
-        <div class="prompt-box style-box" id="songC_style">Happy children song, ukulele, clapping, bright, joyful</div>
-        <button class="copy-btn style-btn" onclick="copyText('songC_style', this)">🎶 2. 點我複製「可愛童趣曲風」英文</button>
+        <div class="prompt-box style-box" id="songC_style">Joyful family celebration pop, lively, bright brass, upbeat rhythm, festive</div>
+        <button class="copy-btn style-btn" onclick="copyText('songC_style', this)">🎶 2. 點我複製「節慶曲風」英文</button>
     </div>
-
-    <div class="card">
+ <div class="card">
         <h3>🎵 模板 D：樂齡學霸同學會（熱鬧恰恰舞曲風）</h3>
         <div class="sub-label">步驟 1：貼到 Canva 魔法寫作（生成歌詞）</div>
         <div class="prompt-box" id="songD_lyric">請寫一首熱鬧歡樂的歌，主題是「活到老學到老」。內容提到：我們今天一起來大學教室學 AI 科技、大家都是最棒的樂齡同學、跟著時代一起進步，越活越年輕！字數約 150 字。</div>
@@ -279,16 +275,67 @@
     </div>
 
     <footer>
-        資訊管理學系 樂齡數位應用課程專屬教材 ｜ 115年12月16日
+        樂齡數位學習課程專用教材 ｜ 祝您學習愉快！
     </footer>
 </div>
 
-<div id="toast">✅ 已成功複製！請去貼上吧！</div>
+<div id="toast">✅ 已成功複製！請去貼上吧</div>
 
 <script>
     function copyText(elementId, btnElement) {
         const textToCopy = document.getElementById(elementId).innerText;
-        
-        // 使用現代 Clipboard API 並提供舊版相容方案
+
         if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(textToCopy).then(() => {
+            navigator.clipboard.writeText(textToCopy).then(function() {
+                showSuccess(btnElement);
+            }).catch(function() {
+                fallbackCopy(textToCopy, btnElement);
+            });
+        } else {
+            fallbackCopy(textToCopy, btnElement);
+        }
+    }
+
+    function fallbackCopy(text, btnElement) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-9999px";
+        textArea.style.top = "0";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+
+        try {
+            const successful = document.execCommand('copy');
+            if (successful) {
+                showSuccess(btnElement);
+            } else {
+                alert("您的瀏覽器限制自動複製，請直接長按上方虛線框內的文字手動複製喔！");
+            }
+        } catch (err) {
+            alert("您的瀏覽器限制自動複製，請直接長按上方虛線框內的文字手動複製喔！");
+        }
+
+        document.body.removeChild(textArea);
+    }
+
+    function showSuccess(btnElement) {
+        const toast = document.getElementById("toast");
+        toast.className = "show";
+        setTimeout(function() {
+            toast.className = toast.className.replace("show", "");
+        }, 2500);
+
+        const originalText = btnElement.innerText;
+        btnElement.innerText = "✔️ 已複製成功！";
+        btnElement.classList.add("copied");
+
+        setTimeout(function() {
+            btnElement.innerText = originalText;
+            btnElement.classList.remove("copied");
+        }, 2500);
+    }
+</script>
+</body>
+</html>
