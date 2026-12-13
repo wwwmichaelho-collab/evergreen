@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>樂齡數位生活通 - AI 趣味提示詞寶典</title>
+    <style>
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #2c8c99;
+            --accent-color: #d9534f;
+            --success-color: #28a745;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #222222;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            font-size: 20px; /* 長輩友善超大字體 */
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px 50px 15px;
+        }
+
+        .guide-box {
+            background-color: #fff3cd;
+            border-left: 6px solid #ffc107;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 19px;
+        }
+
+        .section-title {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 24px;
+            margin-top: 35px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border: 1px solid #e0e0e0;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 23px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .sub-label {
+            display: inline-block;
+            background-color: #e9ecef;
+            color: #333;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 18px;
+            margin-top: 10px;
+            margin-bottom: 8px;
+        }
+
+        .prompt-box {
+            background-color: #f8f9fa;
+            border: 2px dashed #adb5bd;
+            border-radius: 8px;
+            padding: 15px;
+            font-size: 20px;
+            color: #111;
+            margin-bottom: 15px;
+            word-break: break-word;
+        }
+
+        .style-box {
+            background-color: #eef7fa;
+            border: 2px dashed #7fb3d5;
+            font-family: Arial, sans-serif;
+        }
+
+        .copy-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+        }
+
+        .copy-btn:active {
+            transform: scale(0.98);
+        }
+
+        .copy-btn.style-btn {
+            background-color: #2e7d32;
+        }
+
+        .copy-btn.copied {
+            background-color: var(--accent-color) !important;
+        }
+
+        /* 浮動提示訊息 */
+        #toast {
+            visibility: hidden;
+            min-width: 260px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 50px;
+            padding: 16px 24px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 22px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.3s, fadeout 0.3s 2.2s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+
+        footer {
+            text-align: center;
+            color: #666;
+            font-size: 16px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📱 樂齡數位生活通</h1>
+    <p>AI 趣味提示詞（Prompt）一鍵複製寶典</p>
+</header>
+
+<div class="container">
+    <div class="guide-box">
+        <strong>💡 使用小秘訣：</strong><br>
+        不用自己辛苦打字！直接按下方的<strong>「點我複製文字」</strong>按鈕，再到 AI 對話框「長按 ＞ 貼上」就可以囉！（貼上後也可以自己修改【括號】裡的字喔！）
+    </div>
+
+    <!-- 第一大類 -->
+    <div class="section-title">一、 日常生活小秘書（ChatGPT / Gemini）</div>
+
+    <div class="card">
+        <h3>1. 冰箱清庫存大廚</h3>
+        <div class="prompt-box" id="p1">我家冰箱現在有【高麗菜、雞蛋、豆腐、絞肉】，請幫我想 2 道適合長輩吃、少油少鹽又好消化的家常菜食譜，並用條列式告訴我簡單的做法。</div>
+        <button class="copy-btn" onclick="copyText('p1', this)">📋 點我複製食譜提示詞</button>
+    </div>
+
+    <div class="card">
+        <h3>2. 膝蓋友善的一日遊規劃</h3>
+        <div class="prompt-box" id="p2">請幫我規劃一趟【新竹】一日遊行程，對象是 60 歲以上的樂齡朋友。希望景點走路不要太累、有遮蔭或室內吹冷氣的地方、附近好停車，還要推薦在地人愛吃的古早味美食。</div>
+        <button class="copy-btn" onclick="copyText('p2', this)">📋 點我複製旅遊提示詞</button>
+    </div>
+
+    <div class="card">
+        <h3>3. 貼心長輩圖問候語生成器</h3>
+        <div class="prompt-box" id="p3">今天是【星期三】，天氣【有點涼】，請幫我寫 3 句溫暖、有質感、不落俗套的早安問候語，我要傳到家庭 LINE 群組關心孩子和孫子，語氣要像慈祥又開明的長輩。</div>
+        <button class="copy-btn" onclick="copyText('p3', this)">📋 點我複製問候語提示詞</button>
+    </div>
+
+    <div class="card">
+        <h3>4. 保健常識白話文翻譯機</h3>
+        <div class="prompt-box" id="p4">請用國小三年級都聽得懂的白話文，幫我解釋什麼是【肌少症】？平常在家看電視的時候，可以做哪 3 個簡單的動作來預防？</div>
+        <button class="copy-btn" onclick="copyText('p4', this)">📋 點我複製保健提示詞</button>
+    </div>
+
+    <div class="card">
+        <h3>5. 孫子睡前故事大王</h3>
+        <div class="prompt-box" id="p5">請編一個 3 分鐘的睡前小故事，主角是一隻叫做【皮皮】的小柴犬，牠在【公園】裡交到了新朋友。故事要溫馨有趣，適合講給 5 歲的小孫子聽。</div>
+        <button class="copy-btn" onclick="copyText('p5', this)">📋 點我複製故事提示詞</button>
+    </div>
+
+    <!-- 第二大類 -->
+    <div class="section-title">二、 人生之歌創作（Canva 寫詞 ＋ Suno 譜曲）</div>
+
+    <div class="card">
+        <h3>🎵 模板 A：灑脫快樂退休族（輕快民歌風）</h3>
+        <div class="sub-label">步驟 1：貼到 Canva 魔法寫作（生成歌詞）</div>
+        <div class="prompt-box" id="songA_lyric">請幫我寫一首溫暖、充滿正能量的歌詞，主題是「退休後的快樂生活」。內容要包含：每天睡到自然醒、跟老朋友喝茶聊天、到處去旅遊看風景，不用再為工作煩惱，每天都要笑哈哈。副歌要好唱好記，大約 150 字以內。</div>
+        <button class="copy-btn" onclick="copyText('songA_lyric', this)">📋 1. 點我複製「寫歌詞」指令</button>
+
+        <div class="sub-label" style="margin-top: 20px;">步驟 2：貼到 Suno 的 Style 欄位（設定曲風）</div>
+        <div class="prompt-box style-box" id="songA_style">Taiwanese folk song, acoustic guitar, warm, cheerful, upbeat</div>
+        <button class="copy-btn style-btn" onclick="copyText('songA_style', this)">🎶 2. 點我複製「民歌曲風」英文</button>
+    </div>
+
+    <div class="card">
+        <h3>🎵 模板 B：濃濃懷舊台語情（經典台語老歌風）</h3>
+        <div class="sub-label">步驟 1：貼到 Canva 魔法寫作（生成歌詞）</div>
+        <div class="prompt-box" id="songB_lyric">請用「台灣台語（閩南語）」的用字與押韻，寫一首懷念年輕打拚歲月的歌詞。內容提到：感謝另一半一輩子的陪伴、雖然頭髮白了但感情更深、平安健康就是最大的福氣。字數約 120 字以內。</div>
+        <button class="copy-btn" onclick="copyText('songB_lyric', this)">📋 1. 點我複製「寫歌詞」指令</button>
+
+        <div class="sub-label" style="margin-top: 20px;">步驟 2：貼到 Suno 的 Style 欄位（設定曲風）</div>
+        <div class="prompt-box style-box" id="songB_style">Classic Hokkien ballad, nostalgic, emotional, slow tempo, piano and strings</div>
+        <button class="copy-btn style-btn" onclick="copyText('songB_style', this)">🎶 2. 點我複製「台語老歌曲風」英文</button>
+    </div>
+
+    <div class="card">
+        <h3>🎵 模板 C：含飴弄孫幸福曲（可愛童趣風）</h3>
+        <div class="sub-label">步驟 1：貼到 Canva 魔法寫作（生成歌詞）</div>
+        <div class="prompt-box" id="songC_lyric">請寫一首輕快可愛的歌，送給我最心愛的金孫。歌詞要寫：阿公阿嬤最喜歡看你笑、陪你去公園溜滑梯、希望你平安快樂長大。語氣要充滿寵愛與活力，字數約 120 字。</div>
+        <button class="copy-btn" onclick="copyText('songC_lyric', this)">📋 1. 點我複製「寫歌詞」指令</button>
+
+        <div class="sub-label" style="margin-top: 20px;">步驟 2：貼到 Suno 的 Style 欄位（設定曲風）</div>
+        <div class="prompt-box style-box" id="songC_style">Happy children song, ukulele, clapping, bright, joyful</div>
+        <button class="copy-btn style-btn" onclick="copyText('songC_style', this)">🎶 2. 點我複製「可愛童趣曲風」英文</button>
+    </div>
+
+    <div class="card">
+        <h3>🎵 模板 D：樂齡學霸同學會（熱鬧恰恰舞曲風）</h3>
+        <div class="sub-label">步驟 1：貼到 Canva 魔法寫作（生成歌詞）</div>
+        <div class="prompt-box" id="songD_lyric">請寫一首熱鬧歡樂的歌，主題是「活到老學到老」。內容提到：我們今天一起來大學教室學 AI 科技、大家都是最棒的樂齡同學、跟著時代一起進步，越活越年輕！字數約 150 字。</div>
+        <button class="copy-btn" onclick="copyText('songD_lyric', this)">📋 1. 點我複製「寫歌詞」指令</button>
+
+        <div class="sub-label" style="margin-top: 20px;">步驟 2：貼到 Suno 的 Style 欄位（設定曲風）</div>
+        <div class="prompt-box style-box" id="songD_style">Upbeat Cha-cha, retro dance, festive, energetic, brass</div>
+        <button class="copy-btn style-btn" onclick="copyText('songD_style', this)">🎶 2. 點我複製「熱鬧恰恰曲風」英文</button>
+    </div>
+
+    <footer>
+        資訊管理學系 樂齡數位應用課程專屬教材 ｜ 115年12月16日
+    </footer>
+</div>
+
+<div id="toast">✅ 已成功複製！請去貼上吧！</div>
+
+<script>
+    function copyText(elementId, btnElement) {
+        const textToCopy = document.getElementById(elementId).innerText;
+        
+        // 使用現代 Clipboard API 並提供舊版相容方案
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(textToCopy).then(() => {
